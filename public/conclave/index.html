@@ -474,7 +474,7 @@
 <div id="tags"></div>
 <section id="plan" hidden aria-live="polite">
   <p class="eyebrow" style="text-align: center" id="reader">
-    Read to you by the Herald
+    Read to you by the Keeper
   </p>
   <h3>The Final Plan</h3>
   <ol id="planList"></ol>
@@ -493,9 +493,9 @@
   <div class="card">
     <h1>The Order of Four</h1>
     <p>
-      The Herald brings the question and lights the candle. Four hooded monks
+      The Keeper brings the question and lights the candle. Four hooded monks
       take their seats and whisper it through. When they agree, they seal the
-      plan in an envelope, the candle goes out, and the Herald carries it back
+      plan in an envelope, the candle goes out, and the Keeper carries it back
       to you.
     </p>
     <div class="keys" id="keys">
@@ -513,12 +513,12 @@
 
   Same page:
     chamber.herald({name, color})               // the orchestrator: the one voice the user hears
-    await chamber.open(question)                // Herald walks in, lights the candle, sets the question, leaves
+    await chamber.open(question)                // the Keeper walks in, lights the candle, sets the question, leaves
     chamber.phases([...names]); chamber.phase(i)
     await chamber.arrive(seat, {name, color})   // seat 0-3; resolves once seated
     await chamber.whisper(seat, text)           // seat 0-3, or 'herald'; queued
     chamber.status(seat, text)                  // short line in the ledger
-    await chamber.deliver(planItems, {from: 0}) // envelope to the Herald, candle out, Herald leaves, plan shown
+    await chamber.deliver(planItems, {from: 0}) // envelope to the Keeper, candle out, the Keeper leaves, plan shown
     chamber.view('overhead'|'gallery'|'table'); chamber.leave(seat); chamber.reset()
 
   Embedded (iframe): postMessage({type, ...args}, '*') with type one of
@@ -721,7 +721,7 @@
     );
     plinth.position.y = 0.175;
     scene.add(plinth);
-    // the doorway the Herald uses, in front of the viewer
+    // the doorway the Keeper uses, in front of the viewer
     const door = new THREE.Mesh(
       new THREE.PlaneGeometry(1.3, 2.4),
       new THREE.MeshBasicMaterial({ color: 0x000000 }),
@@ -940,7 +940,7 @@
       scene.add(book);
       return { id: i, angle: a, pos, mark, agent: null };
     });
-    // the Herald has no chair: she stands in the gap facing the door
+    // the Keeper has no chair: she stands in the gap facing the door
     const heraldSpot = {
       id: "herald",
       angle: 0,
@@ -1090,7 +1090,7 @@ function folds(geo, amp, freq, yTop) {
 }
 const UP = new THREE.Vector3(0, 1, 0);
 
-// A hooded figure with two poses: standing (walking, the Herald) and seated at the table.
+// A hooded figure with two poses: standing (walking, the Keeper) and seated at the table.
 function makeFigure(color, shadeHex, herald) {
   const g = new THREE.Group();
   const robe = new THREE.MeshStandardMaterial({
@@ -1361,7 +1361,7 @@ function makeFigure(color, shadeHex, herald) {
       monksEl = document.getElementById("monks"),
       logEl = document.getElementById("log");
     const robeShades = [0x45454a, 0x3f3b38, 0x42454b, 0x3a3a3e];
-    let heraldOpts = { name: "Herald", color: "#e6ebf2" };
+    let heraldOpts = { name: "the Keeper", color: "#e6ebf2" };
     const walkers = [];
 
     function walk(ag, path, legs, faceCenterFrom = path.length) {
@@ -1595,7 +1595,7 @@ function makeFigure(color, shadeHex, herald) {
         s = seats[from];
       if (!heraldSpot.agent) await arrive("herald");
       status("herald", "receiving the envelope");
-      // the envelope appears at the sealing monk's place and passes to the Herald
+      // the envelope appears at the sealing monk's place and passes to the Keeper
       const a = s ? s.angle : 0;
       envelope.position.set(Math.sin(a) * 1.0, 0.93, Math.cos(a) * 1.0);
       envelope.rotation.set(0, a, 0);
@@ -1878,7 +1878,7 @@ function makeFigure(color, shadeHex, herald) {
 
     // ---------- demo session ----------
     const DEMO = {
-      herald: { name: "Herald", color: "#e6ebf2" },
+      herald: { name: "the Keeper", color: "#e6ebf2" },
       question:
         "Move the user store from Firebase to Supabase with zero downtime.",
       phases: ["Summons", "Deliberate", "Migrations", "Sealing", "Decree"],
@@ -2196,7 +2196,7 @@ function makeFigure(color, shadeHex, herald) {
         }
       });
 
-      // envelope travels to the Herald's hands, then stays with her
+      // envelope travels to the Keeper's hands, then stays with her
       if (envAnim && envAnim.holder) {
         hand.set(0, 1.09, 0.4);
         envAnim.holder.g.localToWorld(hand);
