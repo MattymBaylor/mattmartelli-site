@@ -6,11 +6,10 @@ import Script from "next/script";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// Google Analytics 4 measurement ID. NOTE: this is currently growthmindset.ai's
-// tag (G-K90LREJCJF), reused on mattmartelli.com — traffic pools into that GA
-// property, so split the two sites by hostname in GA. When a dedicated
-// mattmartelli.com data stream exists, just swap its G- id in here.
-const GA_ID = "G-K90LREJCJF";
+// Google Analytics 4 measurement ID for mattmartelli.com's own property
+// (GA account "mattmartelli.com", property 544441870, stream 16446106076).
+// Until Nov 30, 2026 this site reused growthmindset.ai's tag (G-K90LREJCJF).
+const GA_ID = "G-TMCDBYV1B6";
 
 const inter = Inter({
   subsets: ["latin"],
