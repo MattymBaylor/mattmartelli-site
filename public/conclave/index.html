@@ -421,6 +421,23 @@
       left: max(10px, env(safe-area-inset-left, 0px));
       right: max(10px, env(safe-area-inset-right, 0px));
       justify-content: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+    #views .btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      padding: 8px 5px;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+    }
+    #plan {
+      box-sizing: border-box;
+      width: calc(100% - 24px);
+      max-height: calc(100% - 32px);
+      padding: 22px 20px;
+      background: rgb(14, 15, 17);
     }
     #hint {
       display: none;
