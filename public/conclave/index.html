@@ -67,6 +67,9 @@
     opacity: 0;
     pointer-events: none;
   }
+  body:has(#intro:not(.gone)) #ledger {
+    display: none;
+  }
   .card {
     max-width: 31rem;
     text-align: center;
@@ -361,6 +364,7 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+    box-sizing: border-box;
     width: min(32rem, calc(100% - 32px));
     max-height: calc(100% - 64px);
     overflow-y: auto;
@@ -411,7 +415,7 @@
       position: sticky;
       bottom: 0;
       z-index: 1;
-      background: var(--panel);
+      background: #0a0b0d;
       padding-top: 8px;
     }
     #log {
