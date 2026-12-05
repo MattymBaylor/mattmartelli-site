@@ -7,7 +7,7 @@
   gtag('config', 'G-TMCDBYV1B6');
 </script>
 </head><body>
-<title>The Order of Four</title>
+<title>The Council of Four</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link
   rel="stylesheet"
@@ -439,7 +439,7 @@
 <aside id="ledger" aria-label="Council progress">
   <div>
     <p class="eyebrow">Session of the</p>
-    <h2>Order of Four</h2>
+    <h2>Council of Four</h2>
   </div>
   <p id="question">The chamber is empty.</p>
   <div class="track"><i id="bar"></i></div>
@@ -475,7 +475,7 @@
 <div id="tags"></div>
 <section id="plan" hidden aria-live="polite">
   <p class="eyebrow" style="text-align: center" id="reader">
-    Read to you by the Herald
+    Read to you by the Keeper
   </p>
   <h3>The Final Plan</h3>
   <ol id="planList"></ol>
@@ -492,11 +492,11 @@
 
 <div id="intro">
   <div class="card">
-    <h1>The Order of Four</h1>
+    <h1>The Council of Four</h1>
     <p>
-      The Herald brings the question and lights the candle. Four hooded monks
-      take their seats and whisper it through. When they agree, they seal the
-      plan in an envelope, the candle goes out, and the Herald carries it back
+      The Keeper brings the question and lights the candle. Four AI agents
+      take their seats and argue it out. When they agree, they seal the
+      plan in an envelope, the candle goes out, and the Keeper carries it back
       to you.
     </p>
     <div class="keys" id="keys">
@@ -1334,7 +1334,7 @@ function makeFigure(color, shadeHex, herald) {
       monksEl = document.getElementById("monks"),
       logEl = document.getElementById("log");
     const robeShades = [0x45454a, 0x3f3b38, 0x42454b, 0x3a3a3e];
-    let heraldOpts = { name: "Herald", color: "#e6ebf2" };
+    let heraldOpts = { name: "Keeper", color: "#e6ebf2" };
     const walkers = [];
 
     function walk(ag, path, legs, faceCenterFrom = path.length) {
@@ -1559,7 +1559,7 @@ function makeFigure(color, shadeHex, herald) {
       topic(question);
       await say(
         "herald",
-        "The Order is summoned. The question is laid before you.",
+        "The council is summoned. The question is laid before you.",
       );
       leave("herald");
     }
@@ -1848,15 +1848,15 @@ function makeFigure(color, shadeHex, herald) {
     if (liveUrl) connectLive();
 
     const DEMO = {
-      herald: { name: "Herald", color: "#e6ebf2" },
+      herald: { name: "Keeper", color: "#e6ebf2" },
       question:
         "Move the user store from Firebase to Supabase with zero downtime.",
       phases: ["Summons", "Deliberate", "Migrations", "Sealing", "Decree"],
       monks: [
-        { name: "Claude", color: "#d9a27c" },
-        { name: "Codex", color: "#a9b4bf" },
-        { name: "Gemini", color: "#8fb0d9" },
-        { name: "Grok", color: "#b9b9b0" },
+        { name: "Framer", color: "#d9a27c" },
+        { name: "Builder", color: "#a9b4bf" },
+        { name: "Auditor", color: "#8fb0d9" },
+        { name: "Skeptic", color: "#b9b9b0" },
       ],
       script: [
         ["phase", 1],
