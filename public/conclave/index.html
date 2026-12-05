@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- Google tag (gtag.js): mattmartelli.com GA4 property -->
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TMCDBYV1B6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -8,14 +8,13 @@
 </script>
 </head><body>
 <title>The Order of Four</title>
-<meta name="claude:viewport-fit-sides" content="cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link
   rel="stylesheet"
   href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&family=JetBrains+Mono:wght@400&display=swap"
 />
 <style>
-  /* Layout: full-bleed WebGL chamber; ledger panel left (bottom sheet on phones); view buttons bottom-right; whispers float over each figure. Single dark look by choice. */
+
   :root {
     --void: #060708;
     --ink: #d6d8da;
@@ -509,23 +508,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-  /*
-  Drive the chamber from LangGraph (or anything else).
 
-  Same page:
-    chamber.herald({name, color})               // the orchestrator: the one voice the user hears
-    await chamber.open(question)                // Herald walks in, lights the candle, sets the question, leaves
-    chamber.phases([...names]); chamber.phase(i)
-    await chamber.arrive(seat, {name, color})   // seat 0-3; resolves once seated
-    await chamber.whisper(seat, text)           // seat 0-3, or 'herald'; queued
-    chamber.status(seat, text)                  // short line in the ledger
-    await chamber.deliver(planItems, {from: 0}) // envelope to the Herald, candle out, Herald leaves, plan shown
-    chamber.view('overhead'|'gallery'|'table'); chamber.leave(seat); chamber.reset()
-
-  Embedded (iframe): postMessage({type, ...args}, '*') with type one of
-    herald {name,color} | open {text} | phases {items} | phase {index} | arrive {seat,name,color}
-    whisper {seat,text} | status {seat,text} | deliver {items,from} | view {name} | leave {seat} | reset
-*/
   (() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canvas = document.getElementById("stage");
@@ -584,7 +567,7 @@
         g.fillRect(rnd(0, s), rnd(0, s), rnd(1, 3), rnd(1, 3));
       }
     });
-    // old slate: no tiles, just worn mottled stone with hairline cracks
+
     const slateC = canvasTex(1024, (g, s) => {
       g.fillStyle = "#1b1e21";
       g.fillRect(0, 0, s, s);
@@ -653,7 +636,6 @@
       }
     });
 
-    // ---------- the keep room ----------
     const R = 5.2,
       H = 4.6;
     const floor = new THREE.Mesh(
@@ -722,7 +704,7 @@
     );
     plinth.position.y = 0.175;
     scene.add(plinth);
-    // the doorway the Herald uses, in front of the viewer
+
     const door = new THREE.Mesh(
       new THREE.PlaneGeometry(1.3, 2.4),
       new THREE.MeshBasicMaterial({ color: 0x000000 }),
@@ -737,7 +719,6 @@
     arch.position.set(0, 2.4, R - 0.08);
     scene.add(arch);
 
-    // ---------- torches ----------
     const ironMat = new THREE.MeshStandardMaterial({
       color: 0x1a1b1c,
       metalness: 0.8,
@@ -793,7 +774,6 @@
       torches.push({ flame, light, seed: i * 3.7 });
     }
 
-    // ---------- table ----------
     const wood = new THREE.MeshStandardMaterial({
       map: toTex(oakC, [2, 2]),
       roughness: 0.55,
@@ -838,7 +818,6 @@
       scene.add(ring);
     }
 
-    // the council candle at the centre of the sigil
     const candle = new THREE.Group();
     candle.position.set(0, 0.91, 0);
     scene.add(candle);
@@ -887,7 +866,6 @@
       candleTarget = 0,
       smokeT = -1;
 
-    // ---------- chairs ----------
     const chairWood = new THREE.MeshStandardMaterial({
       map: toTex(oakC, [1, 1]),
       color: 0x8a8580,
@@ -941,7 +919,7 @@
       scene.add(book);
       return { id: i, angle: a, pos, mark, agent: null };
     });
-    // the Herald has no chair: she stands in the gap facing the door
+
     const heraldSpot = {
       id: "herald",
       angle: 0,
@@ -951,7 +929,6 @@
     };
     const slot = (id) => (id === "herald" ? heraldSpot : seats[id]);
 
-    // ---------- the lamp ----------
     const lampY = 2.75;
     const lampGroup = new THREE.Group();
     scene.add(lampGroup);
@@ -986,7 +963,7 @@
     bulb.position.y = lampY - 0.12;
     lampGroup.add(bulb);
 
-    const spot = new THREE.SpotLight(0xe4ecfa, 30, 8, Math.PI / 3.7, 0.6, 2); // white with a faint blue cast
+    const spot = new THREE.SpotLight(0xe4ecfa, 30, 8, Math.PI / 3.7, 0.6, 2);
     spot.position.set(0, lampY - 0.12, 0);
     spot.target.position.set(0, 0, 0);
     spot.castShadow = true;
@@ -1042,7 +1019,6 @@
       ),
     );
 
-    // ---------- the envelope ----------
     const envelope = new THREE.Group();
     const paper = new THREE.Mesh(
       new THREE.BoxGeometry(0.22, 0.012, 0.15),
@@ -1058,11 +1034,10 @@
     envelope.add(sealDisc);
     envelope.visible = false;
     scene.add(envelope);
-    let envAnim = null; // {from, t0, holder}
+    let envAnim = null;
 
-    // ---------- figures ----------
     const woolTex = toTex(woolC, [3, 3]);
-// Lathe from [radius, height] pairs; folds() then ripples it into hanging cloth.
+
 const lathe = (profile, seg) =>
   new THREE.LatheGeometry(
     profile.map((p) => new THREE.Vector2(p[0], p[1])),
@@ -1076,7 +1051,7 @@ function folds(geo, amp, freq, yTop) {
       z = p.getZ(i);
     if (Math.hypot(x, z) < 1e-4) continue;
     const a = Math.atan2(z, x);
-    // deeper folds toward the hem, a little irregular so it reads as cloth, not pleats
+
     const k = amp * Math.max(0.2, 1 - y / yTop);
     const s =
       1 +
@@ -1091,7 +1066,6 @@ function folds(geo, amp, freq, yTop) {
 }
 const UP = new THREE.Vector3(0, 1, 0);
 
-// A hooded figure with two poses: standing (walking, the Herald) and seated at the table.
 function makeFigure(color, shadeHex, herald) {
   const g = new THREE.Group();
   const robe = new THREE.MeshStandardMaterial({
@@ -1124,7 +1098,7 @@ function makeFigure(color, shadeHex, herald) {
     parent.add(m);
     return m;
   };
-  // a sleeve between two points, widening toward the cuff like a habit's bell sleeve
+
   const limb = (parent, a, b, r1, r2) => {
     const dir = new THREE.Vector3().subVectors(b, a);
     const m = add(
@@ -1155,11 +1129,11 @@ function makeFigure(color, shadeHex, herald) {
       const w = new THREE.Vector3(sd * wrist[0], wrist[1], wrist[2]);
       limb(parent, s, e, 0.07, 0.075);
       limb(parent, e, w, 0.075, 0.11);
-      add(parent, new THREE.SphereGeometry(0.075, 16, 12), robe, s.x, s.y, s.z); // rounded shoulder
+      add(parent, new THREE.SphereGeometry(0.075, 16, 12), robe, s.x, s.y, s.z);
       if (withHands) hand(parent, w.x * 0.6, w.y + 0.01, w.z + 0.04);
     });
   };
-  // head, hood, cowl and the two faint eyes, at height y0
+
   const upper = (parent, y0) => {
     const u = new THREE.Group();
     u.position.y = y0;
@@ -1178,8 +1152,8 @@ function makeFigure(color, shadeHex, herald) {
     for (let i = 0; i < p.count; i++) {
       const y = p.getY(i),
         z = p.getZ(i);
-      if (y > 0.06 && z < 0) p.setY(i, y + -z * 0.45 * (y / 0.165)); // soft point at the back
-      if (z > 0) p.setZ(i, z * 1.25); // brim reaching forward over the face
+      if (y > 0.06 && z < 0) p.setY(i, y + -z * 0.45 * (y / 0.165));
+      if (z > 0) p.setZ(i, z * 1.25);
     }
     hg.computeVertexNormals();
     const hood = add(u, hg, robe, 0, 0.035, -0.01);
@@ -1210,7 +1184,6 @@ function makeFigure(color, shadeHex, herald) {
     return hood;
   };
 
-  // ---- standing ----
   const stand = new THREE.Group();
   g.add(stand);
   const body = folds(
@@ -1257,7 +1230,7 @@ function makeFigure(color, shadeHex, herald) {
       0.73,
       0.19,
     );
-    arms(stand, [0.24, 1.32, 0], [0.22, 1.06, 0.07], [0.07, 1.0, 0.22], false); // hands tucked in the sleeves
+    arms(stand, [0.24, 1.32, 0], [0.22, 1.06, 0.07], [0.07, 1.0, 0.22], false);
   } else {
     add(
       stand,
@@ -1267,11 +1240,10 @@ function makeFigure(color, shadeHex, herald) {
       1.4,
       0.02,
     ).rotation.x = Math.PI / 2 - 0.3;
-    arms(stand, [0.23, 1.33, 0], [0.22, 1.08, 0.12], [0.07, 1.06, 0.33], true); // holding forward
+    arms(stand, [0.23, 1.33, 0], [0.22, 1.08, 0.12], [0.07, 1.06, 0.33], true);
   }
   const hoodStand = upper(stand, 1.6);
 
-  // ---- seated (in the chair, sleeves resting on the table) ----
   const sit = new THREE.Group();
   g.add(sit);
   const torso = folds(
@@ -1357,7 +1329,7 @@ function makeFigure(color, shadeHex, herald) {
   };
 }
 
-    const STAND = 0; // figures walk standing and switch to the seated pose in the chair
+    const STAND = 0;
     const tagsEl = document.getElementById("tags"),
       monksEl = document.getElementById("monks"),
       logEl = document.getElementById("log");
@@ -1493,7 +1465,7 @@ function makeFigure(color, shadeHex, herald) {
     }
 
     let queue = Promise.resolve();
-    // say() shows one whisper now; whisper() queues it behind the others
+
     function say(id, text) {
       return new Promise((resolve) => {
             const s = slot(id);
@@ -1596,7 +1568,7 @@ function makeFigure(color, shadeHex, herald) {
         s = seats[from];
       if (!heraldSpot.agent) await arrive("herald");
       status("herald", "receiving the envelope");
-      // the envelope appears at the sealing monk's place and passes to the Herald
+
       const a = s ? s.angle : 0;
       envelope.position.set(Math.sin(a) * 1.0, 0.93, Math.cos(a) * 1.0);
       envelope.rotation.set(0, a, 0);
@@ -1639,7 +1611,6 @@ function makeFigure(color, shadeHex, herald) {
       heraldOpts = { ...heraldOpts, ...opts };
     }
 
-    // ---------- camera: orbit, zoom, pan, presets ----------
     const VIEWS = {
       overhead: { theta: 0, phi: 0.03, r: 5.2, tx: 0, tz: 0 },
       gallery: { theta: 0.45, phi: 0.95, r: 5.0, tx: 0, tz: 0 },
@@ -1665,7 +1636,7 @@ function makeFigure(color, shadeHex, herald) {
       }
     }
     function placeCamera() {
-      // keep the camera inside the walls and under the vault
+
       let r = cam.r;
       const horiz = Math.sin(cam.phi),
         vert = Math.cos(cam.phi);
@@ -1681,7 +1652,7 @@ function makeFigure(color, shadeHex, herald) {
       if (cam.phi < 0.05)
         camera.up.set(-Math.sin(cam.theta), 0, -Math.cos(cam.theta));
       camera.lookAt(cam.tx, 0.95, cam.tz);
-      // the lamp would block a top-down view, so it fades out of the way
+
       lampGroup.visible = cam.phi > 0.4;
     }
 
@@ -1719,7 +1690,7 @@ function makeFigure(color, shadeHex, herald) {
       const k = cam.r * 0.0016,
         c = Math.cos(cam.theta),
         s = Math.sin(cam.theta);
-      // grab-the-floor panning: right = (c, 0, -s), forward = (-s, 0, -c)
+
       goal.tx += (-dx * c - dy * s) * k;
       goal.tz += (dx * s - dy * c) * k;
     }
@@ -1728,9 +1699,9 @@ function makeFigure(color, shadeHex, herald) {
       (e) => {
         e.preventDefault();
         if (e.ctrlKey)
-          goal.r *= Math.exp(e.deltaY * 0.01); // trackpad pinch
+          goal.r *= Math.exp(e.deltaY * 0.01);
         else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5)
-          goal.theta -= e.deltaX * 0.004; // two-finger sideways swipe orbits
+          goal.theta -= e.deltaX * 0.004;
         else goal.r *= Math.exp(e.deltaY * 0.0012);
         clampGoal();
       },
@@ -1841,9 +1812,9 @@ function makeFigure(color, shadeHex, herald) {
       view,
       reset,
       seats: 4,
-      scene, // exposed for exporting the room (glTF) or adding a VR viewer
+      scene,
     };
-    // Live events keep their order: phase, status and delivery wait for queued whispers.
+
     const inOrder = (f) => { queue = queue.then(f); return queue; };
     function dispatch(d) {
       if (!d || typeof d !== "object" || !d.type) return;
@@ -1867,7 +1838,6 @@ function makeFigure(color, shadeHex, herald) {
     }
     addEventListener("message", (e) => dispatch(e.data));
 
-    // Self-hosted: open the page with ?ws=wss://your-server/chamber to follow a live LangGraph run.
     const liveUrl = new URLSearchParams(location.search).get("ws");
     function connectLive() {
       let sock;
@@ -1877,7 +1847,6 @@ function makeFigure(color, shadeHex, herald) {
     }
     if (liveUrl) connectLive();
 
-    // ---------- demo session ----------
     const DEMO = {
       herald: { name: "Herald", color: "#e6ebf2" },
       question:
@@ -1967,7 +1936,6 @@ function makeFigure(color, shadeHex, herald) {
       dismissBtn.disabled = true;
     });
 
-    // ---------- footsteps on stone, echoing in the chamber (synthesised, no files) ----------
     let actx = null, bus = null, verb = null, noiseBuf = null, muted = false;
     function initAudio() {
       if (actx) {
@@ -2016,7 +1984,7 @@ function makeFigure(color, shadeHex, herald) {
       }
       tail.connect(bus);
       tail.connect(verb);
-      // the scuff of a sandal on slate
+
       const src = actx.createBufferSource();
       src.buffer = noiseBuf;
       src.playbackRate.value = rnd(0.85, 1.15);
@@ -2034,7 +2002,7 @@ function makeFigure(color, shadeHex, herald) {
       hp.connect(lp);
       lp.connect(env);
       env.connect(out);
-      // the low thud of the heel
+
       const osc = actx.createOscillator();
       osc.frequency.setValueAtTime(light ? 110 : 85, t);
       osc.frequency.exponentialRampToValueAtTime(45, t + 0.09);
@@ -2075,7 +2043,6 @@ function makeFigure(color, shadeHex, herald) {
     addEventListener("resize", resize);
     resize();
 
-    // ---------- loop ----------
     const clock = new THREE.Clock(),
       tmp = new THREE.Vector3(),
       hand = new THREE.Vector3();
@@ -2197,7 +2164,6 @@ function makeFigure(color, shadeHex, herald) {
         }
       });
 
-      // envelope travels to the Herald's hands, then stays with her
       if (envAnim && envAnim.holder) {
         hand.set(0, 1.09, 0.4);
         envAnim.holder.g.localToWorld(hand);
